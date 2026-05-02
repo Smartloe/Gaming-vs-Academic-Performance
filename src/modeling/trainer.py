@@ -18,7 +18,7 @@ from src.config.settings import (
 )
 
 
-# ── 网络结构 ──────────────────────────────────
+# 网络结构
 class GradeNet(nn.Module):
     def __init__(self, dim: int):
         super().__init__()
@@ -57,7 +57,7 @@ def _train_nn(X_train, y_train, X_test, y_test):
             vl = criterion(model(Xv), yv).item()
         scheduler.step(vl)
         if vl < best_loss:
-            best_loss, best_state = vl, model.state_dict().copy()
+            best_loss, best_state = vl, {k: v.clone() for k, v in model.state_dict().items()}
 
     model.load_state_dict(best_state)
     model.eval()
@@ -66,7 +66,7 @@ def _train_nn(X_train, y_train, X_test, y_test):
     return model, pred
 
 
-# ── 主入口 ────────────────────────────────────
+# 主入口
 def run_all_models(df) -> dict:
     X = df[FEATURE_COLS].values.astype(np.float32)
     y = df["grades"].values.astype(np.float32)
@@ -80,8 +80,8 @@ def run_all_models(df) -> dict:
     for name, model in [
         ("线性回归", LinearRegression()),
         ("Ridge回归", Ridge(alpha=1.0)),
-        ("随机森林", RandomForestRegressor(200, max_depth=15, random_state=RANDOM_STATE, n_jobs=-1)),
-        ("梯度提升", GradientBoostingRegressor(200, max_depth=5, lr=0.1, random_state=RANDOM_STATE)),
+        ("随机森林", RandomForestRegressor(n_estimators=200, max_depth=15, random_state=RANDOM_STATE, n_jobs=-1)),
+        ("梯度提升", GradientBoostingRegressor(n_estimators=200, max_depth=5, learning_rate=0.1, random_state=RANDOM_STATE)),
     ]:
         model.fit(X_tr_s if name in ("线性回归", "Ridge回归") else X_tr, y_tr)
         pred = model.predict(X_te_s if name in ("线性回归", "Ridge回归") else X_te)
@@ -90,7 +90,7 @@ def run_all_models(df) -> dict:
             "mae": round(mean_absolute_error(y_te, pred), 4),
             "pred": pred,
         }
-        print(f"  {name:　<6}  R²={results[name]['r2']:.4f}  MAE={results[name]['mae']:.4f}")
+        print(f"  {name:<8}  R²={results[name]['r2']:.4f}  MAE={results[name]['mae']:.4f}")
 
     # PyTorch
     print("  PyTorch 神经网络训练中...")
@@ -100,11 +100,10 @@ def run_all_models(df) -> dict:
         "mae": round(mean_absolute_error(y_te, nn_pred), 4),
         "pred": nn_pred,
     }
-    print(f"  {'PyTorch NN':　<6}  R²={results['PyTorch NN']['r2']:.4f}  MAE={results['PyTorch NN']['mae']:.4f}")
+    print(f"  {'PyTorch NN':<8}  R²={results['PyTorch NN']['r2']:.4f}  MAE={results['PyTorch NN']['mae']:.4f}")
 
     # 特征重要性
-    rf = results.get("随机森林", {}).get("_model")
-    rf_model = RandomForestRegressor(200, max_depth=15, random_state=RANDOM_STATE, n_jobs=-1)
+    rf_model = RandomForestRegressor(n_estimators=200, max_depth=15, random_state=RANDOM_STATE, n_jobs=-1)
     rf_model.fit(X_tr, y_tr)
     results["_rf_importance"] = rf_model.feature_importances_
     results["_y_test"] = y_te

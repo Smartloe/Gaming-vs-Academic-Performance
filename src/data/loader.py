@@ -19,7 +19,7 @@ def load_data(filepath: str = DATA_FILE) -> pd.DataFrame:
                           ("stress_level", "stress_enc")]:
         df[enc_col] = LabelEncoder().fit_transform(df[col])
 
-    print(f"[数据] 加载完成 → {df.shape[0]} 行 × {df.shape[1]} 列，缺失值: {df.isnull().sum().sum()}")
+    print(f"[数据] 加载完成 -> {df.shape[0]} 行 x {df.shape[1]} 列，缺失值: {df.isnull().sum().sum()}")
     return df
 
 

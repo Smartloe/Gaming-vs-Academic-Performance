@@ -1,37 +1,21 @@
 # Python
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
 *.egg-info/
 dist/
 build/
-*.egg
 
-# PyTorch 模型文件
+# 模型文件
 *.pth
 *.pt
 
-# 生成的报告（大文件）
-analysis_report.html
-
-# 虚拟环境
-venv/
-.venv/
-env/
+# 输出
+output/
 
 # IDE
-.idea/
 .vscode/
-*.swp
-*.swo
+.idea/
 
-# 系统文件
+# OS
 .DS_Store
 Thumbs.db
-
-# Jupyter
-.ipynb_checkpoints/
-
-# 输出目录中的大文件
-output/models/

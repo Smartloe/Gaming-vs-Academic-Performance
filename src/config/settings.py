@@ -2,7 +2,6 @@
 
 import os
 
-# ── 路径 ──────────────────────────────────────
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA_DIR = os.path.join(PROJECT_ROOT, "data")
 OUTPUT_DIR = os.path.join(PROJECT_ROOT, "output")
@@ -13,24 +12,20 @@ ASSETS_DIR = os.path.join(PROJECT_ROOT, "assets")
 DATA_FILE = os.path.join(DATA_DIR, "Gaming_Academic_Performance.csv")
 REPORT_FILE = os.path.join(OUTPUT_DIR, "analysis_report.html")
 
-# ── 图表配色 (ECharts 主题色) ─────────────────
 COLORS = [
     "#5470c6", "#91cc75", "#fac858", "#ee6666", "#73c0de",
     "#3ba272", "#fc8452", "#9a60b4", "#ea7ccc",
 ]
 
-# ── 图表尺寸 ─────────────────────────────────
 CHART_WIDTH = "100%"
 CHART_HEIGHT = "480px"
 
-# ── 建模参数 ─────────────────────────────────
 TEST_SIZE = 0.2
 RANDOM_STATE = 42
 NN_EPOCHS = 500
 NN_BATCH_SIZE = 64
 NN_LR = 0.001
 
-# ── 特征映射 ─────────────────────────────────
 FEATURE_COLS = [
     "age", "gender_enc", "gaming_hours", "study_hours", "sleep_hours",
     "attendance", "genre_enc", "social_activity", "device_usage",
